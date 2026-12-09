@@ -233,8 +233,14 @@ const Creatives: React.FC<Props> = ({ d, plan, busy, run }) => {
 
   const setStatus = (c: Creative, status: CreativeStatus) => {
     let note: string | undefined;
-    if (status === 'needs_changes' || status === 'not_used') {
-      const n = window.prompt(status === 'needs_changes' ? 'What should the host change?' : 'Why isn’t it used? The host sees this.');
+    if (status === 'needs_changes' || status === 'not_used' || status === 'approved') {
+      const n = window.prompt(
+        status === 'needs_changes'
+          ? 'What should the host change?'
+          : status === 'approved'
+            ? 'How did the host approve it? e.g. "On WhatsApp, 9 Dec". The host sees this.'
+            : 'Why isn’t it used? The host sees this.',
+      );
       if (!n?.trim()) return;
       note = n.trim();
     }
@@ -254,7 +260,7 @@ const Creatives: React.FC<Props> = ({ d, plan, busy, run }) => {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className={H3}>Creatives</h3>
-          <p className={SUB}>The host&apos;s uploads to review, and the team&apos;s own for the host to approve. Going live needs one marked In use.</p>
+          <p className={SUB}>The host&apos;s uploads to review, and the team&apos;s own for the host to approve (or record an approval they gave on a call or WhatsApp). Going live needs one marked In use.</p>
         </div>
         {plan.creatives.length > 0 && !BOOST_PLAN_MOCK && (
           <Button
@@ -329,12 +335,14 @@ const Creatives: React.FC<Props> = ({ d, plan, busy, run }) => {
                         ? (['in_use', 'needs_changes', 'not_used'] as CreativeStatus[])
                         : c.status === 'approved'
                           ? (['in_use'] as CreativeStatus[])
-                          : []
+                          : c.status === 'awaiting_approval' || c.status === 'changes_requested'
+                            ? (['approved'] as CreativeStatus[])
+                            : []
                       )
                         .filter((s) => s !== c.status)
                         .map((s) => (
                           <Button key={s} variant="action" size="sm" type="button" disabled={busy} onClick={() => setStatus(c, s)}>
-                            {CREATIVE_STATUS_LABEL[s]}
+                            {s === 'approved' ? 'Host approved (outside the site)' : CREATIVE_STATUS_LABEL[s]}
                           </Button>
                         ))}
                     </div>
