@@ -9,6 +9,7 @@ import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { StatCard } from '../../components/ui/StatCard';
 import { fetchDashboardStats, type DashboardStats } from '../../api/dashboard';
+import { AttributionReport } from '../landing-pages/AttributionReport';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 const formatCount = (n: number) => n.toLocaleString('en-IN');
@@ -263,6 +264,9 @@ export const Overview: React.FC = () => {
           </div>
         </Card>
       </div>
+
+      {/* Bookings from ad links (same report as Event marketing) */}
+      <AttributionReport />
     </div>
   );
 };
