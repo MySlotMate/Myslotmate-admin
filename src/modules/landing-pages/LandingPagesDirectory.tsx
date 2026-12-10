@@ -22,8 +22,10 @@ import {
   Users,
   Video,
 } from 'lucide-react';
+import { AttributionReport } from './AttributionReport';
 import {
   SITE_URL,
+  META_UTM,
   createLandingPage,
   deleteLandingPage,
   fetchLandingPages,
@@ -334,6 +336,19 @@ export const LandingPagesDirectory: React.FC = () => {
     }
   };
 
+  // The page URL with Meta's UTM template; Meta fills the {{…}} per click, and
+  // the website saves the tags with the booking (see AttributionReport).
+  const [copiedId, setCopiedId] = useState('');
+  const copyAdLink = async (p: LandingPageDTO) => {
+    try {
+      await navigator.clipboard.writeText(`${SITE_URL}/${p.slug}?${META_UTM}`);
+      setCopiedId(p.id);
+      setTimeout(() => setCopiedId(''), 2000);
+    } catch {
+      setError('Could not copy; the clipboard is blocked in this browser');
+    }
+  };
+
   const handleDelete = async (p: LandingPageDTO) => {
     if (!window.confirm(`Delete the landing page /${p.slug}? The event itself is not affected.`)) return;
     try {
@@ -569,6 +584,13 @@ export const LandingPagesDirectory: React.FC = () => {
                             <Button variant="action">View live</Button>
                           </a>
                         )}
+                        <Button
+                          variant="action"
+                          title="Page link with the Meta UTM tags, for the Website URL of an ad"
+                          onClick={() => copyAdLink(p)}
+                        >
+                          {copiedId === p.id ? 'Copied ✓' : 'Copy Meta ad link'}
+                        </Button>
                         <Button variant="action" onClick={() => handleTogglePublish(p)} disabled={loading}>
                           {isPub ? 'Unpublish' : 'Publish'}
                         </Button>
@@ -587,6 +609,8 @@ export const LandingPagesDirectory: React.FC = () => {
               })}
             </Table>
           )}
+
+          <AttributionReport />
         </>
       )}
 

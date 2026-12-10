@@ -134,3 +134,30 @@ export async function fetchLiveEvent(eventSlug: string): Promise<LiveEventData> 
   ]);
   return { event, availability, host, rating };
 }
+
+// ── Ad attribution (UTM) ─────────────────────────────────────────────────
+
+/** Meta Ads "URL parameters" template; Meta fills the {{…}} on each click. */
+export const META_UTM =
+  'utm_source={{site_source_name}}&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.name}}&utm_id={{campaign.id}}';
+
+/** Bookings grouped by the ad they came from (utm_term = ad set, utm_content = ad). */
+export interface AttributionRow {
+  utm_source: string;
+  utm_medium: string;
+  utm_campaign: string;
+  utm_term: string;
+  utm_content: string;
+  bookings: number;
+  tickets: number;
+  revenue_cents: number;
+  cancelled: number;
+}
+
+/** from/to are IST days (YYYY-MM-DD), both included; empty = no limit. */
+export function fetchAttribution(from: string, to: string): Promise<AttributionRow[]> {
+  const qs = new URLSearchParams();
+  if (from) qs.set('from', from);
+  if (to) qs.set('to', to);
+  return apiFetch<AttributionRow[]>(`/marketing-pages/attribution?${qs}`);
+}
