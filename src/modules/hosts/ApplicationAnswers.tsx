@@ -67,17 +67,22 @@ const linkOrText = (v: string) =>
     v
   );
 
-/** Community / Professional pill for a host. */
+/**
+ * What the host applied as (their application's path). It is not their
+ * current type: that is the Host type switch on the profile, which the
+ * website reads.
+ */
 export function HostTypePill({ host }: { host: HostRecord }) {
   const pro = (host.host_type ?? (host.is_professional ? 'professional' : 'community')) === 'professional';
   return (
     <span
+      title="What they chose on their application. Their current type is the Host type switch on the profile."
       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
         pro ? 'bg-sky-400/15 text-sky-300' : 'bg-[#7B2FFF]/20 text-[#D8B4FE]'
       }`}
     >
       {pro ? <Briefcase className="h-3 w-3" /> : <Users className="h-3 w-3" />}
-      {pro ? 'Professional' : 'Community'}
+      Applied as {pro ? 'Professional' : 'Community'}
     </span>
   );
 }
