@@ -30,6 +30,7 @@ import { BoostReview } from './modules/boosts/BoostReview';
 import { BoostSettings } from './modules/boosts/BoostSettings';
 import { PremiumPage } from './modules/premium/PremiumPage';
 import { SettingsManager } from './modules/settings/SettingsManager';
+import { PromotersReport } from './modules/promoters/PromotersReport';
 
 interface RouteProps {
   children: React.ReactNode;
@@ -129,6 +130,7 @@ const AppContent: React.FC = () => {
                 <Route path="/blogs" element={<BlogsDirectory />} />
                 <Route path="/event-marketing" element={<LandingPagesDirectory />} />
                 <Route path="/marketing" element={<MarketingDirectory />} />
+                <Route path="/promoters" element={<PromotersReport />} />
                 <Route path="/notifications" element={<NotificationsComposer />} />
                 <Route path="/settings" element={<SettingsManager />} />
                 {/* Fallback */}

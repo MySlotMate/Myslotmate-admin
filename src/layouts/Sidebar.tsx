@@ -68,6 +68,7 @@ const SECTIONS = [
       { name: 'Blogs', path: '/blogs', icon: FileText },
       { name: 'Event marketing', path: '/event-marketing', icon: Globe },
       { name: 'Marketing', path: '/marketing', icon: Megaphone },
+      { name: 'Promoters', path: '/promoters', icon: Megaphone },
       { name: 'Notifications', path: '/notifications', icon: Bell },
     ],
   },
