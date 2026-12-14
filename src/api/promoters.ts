@@ -33,3 +33,25 @@ export function fetchPromoterReport(from: string, to: string): Promise<PromoterR
   if (to) qs.set('to', to);
   return apiFetch<PromoterReport>(`/admin/promoters/report?${qs}`);
 }
+
+/**
+ * The switch, platform_settings "promoters". host_ids empty = every host;
+ * a list limits Promoters to those hosts (the pilot). hosts carries names for
+ * this page only; the servers read enabled and host_ids.
+ */
+export interface PromoterSettings {
+  enabled: boolean;
+  host_ids: string[];
+  hosts: { id: string; name: string }[];
+}
+
+export async function fetchPromoterSettings(): Promise<PromoterSettings> {
+  const res = await apiFetch<Partial<PromoterSettings>>('/platform-settings/promoters');
+  const ids = Array.isArray(res?.host_ids) ? res.host_ids : [];
+  const names = new Map((res?.hosts ?? []).map((h) => [h.id, h.name]));
+  return { enabled: res?.enabled === true, host_ids: ids, hosts: ids.map((id) => ({ id, name: names.get(id) ?? id })) };
+}
+
+export function savePromoterSettings(s: PromoterSettings): Promise<unknown> {
+  return apiFetch('/admin/platform-settings/promoters', { method: 'PUT', body: s });
+}

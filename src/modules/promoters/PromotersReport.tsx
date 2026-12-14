@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Card } from '../../components/ui/Card';
 import { Table } from '../../components/ui/Table';
 import { fetchPromoterReport, type PromoterRow } from '../../api/promoters';
+import { PromoterSettingsCard } from './PromoterSettingsCard';
 
 const rupees = (cents: number) => `₹${(cents / 100).toLocaleString('en-IN', { maximumFractionDigits: 0 })}`;
 /** The day after a YYYY-MM-DD, so the "to" date is included. */
@@ -55,6 +56,7 @@ export const PromotersReport: React.FC = () => {
           promoters themselves; nothing moves through Myslotmate.
         </p>
       </div>
+      <PromoterSettingsCard />
       <Card className="p-6 bg-white/95 space-y-4">
         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
           <select className={inputCls} value={hostId} onChange={(e) => setHostId(e.target.value)} aria-label="Host">
