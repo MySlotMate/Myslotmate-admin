@@ -485,16 +485,14 @@ function buildPdfDocument(doc: any, t: TicketData, img: TicketImages) {
     url: "https://myslotmate.com/support",
   });
 
-  // ---- per-experience Terms & Conditions below the card, flowing onto extra
-  // pages when long.
+  // ---- per-experience Terms & Conditions on a page of their own, so the
+  // ticket page stays clean and the terms never split across the page break.
+  // Very long terms still flow onto further pages.
   if (t.terms) {
     const pageHeight = doc.internal.pageSize.getHeight();
     const bottomMargin = 15;
-    let y = y0 + cardH + 11;
-    if (y > pageHeight - bottomMargin - 10) {
-      doc.addPage();
-      y = 20;
-    }
+    doc.addPage();
+    let y = 20;
     doc.setFont("helvetica", "bold");
     doc.setFontSize(8);
     doc.setCharSpace(0.3);
