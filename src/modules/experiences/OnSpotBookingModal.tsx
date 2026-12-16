@@ -248,7 +248,7 @@ export const OnSpotBookingModal: React.FC<OnSpotBookingModalProps> = ({ event, i
         amount: res.amount_cents || 0,
         currency: res.currency || 'INR',
         order_id: res.order_id || '',
-        name: 'MySlotMate',
+        name: 'Myslotmate',
         description: `On-spot booking — ${event.title}`,
         prefill: { name: name.trim(), contact: fullPhone },
         theme: { color: '#4f46e5' },

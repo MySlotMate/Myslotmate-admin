@@ -219,7 +219,7 @@ export const LandingPagesDirectory: React.FC = () => {
             <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
             <span>
               <span className="font-semibold text-amber-200">Community event.</span> This host isn&apos;t verified by
-              MySlotMate. Never pay outside the app, and report anything that feels off.
+              Myslotmate. Never pay outside the app, and report anything that feels off.
             </span>
           </p>
         )}

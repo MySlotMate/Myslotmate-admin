@@ -19,14 +19,17 @@ const PAGE_TITLES: Record<string, string> = {
   '/bookings': 'Bookings',
   '/join-requests': 'Join requests',
   '/payments': 'Payments',
+  '/premium': 'Premium hosts',
   '/billing': 'Billing',
   '/boosts': 'Boosts',
   '/cities': 'Cities',
   '/reviews': 'Reviews',
   '/reports': 'Reports',
   '/blogs': 'Blogs',
+  '/event-marketing': 'Event marketing',
   '/marketing': 'Marketing',
   '/notifications': 'Notifications',
+  '/promoters': 'Promoters',
   '/settings': 'Settings',
 };
 

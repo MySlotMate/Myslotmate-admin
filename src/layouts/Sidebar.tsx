@@ -126,12 +126,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
           <NavLink to="/" onClick={onClose} className="flex items-center gap-2 px-1">
             <img
               src="/brand/logo-horizontal-white.png"
-              alt="MySlotMate"
+              alt="Myslotmate"
               className={`h-8 w-auto object-contain ${collapsed ? 'lg:hidden' : ''}`}
             />
             <img
               src="/brand/admin-mark.png"
-              alt="MySlotMate"
+              alt="Myslotmate"
               className={`hidden h-9 w-9 rounded-xl object-contain ${collapsed ? 'lg:block' : ''}`}
             />
           </NavLink>

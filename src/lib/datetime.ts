@@ -1,4 +1,4 @@
-// MySlotMate is a single-market (India) product, so every event scheduling time
+// Myslotmate is a single-market (India) product, so every event scheduling time
 // is read and written in India Standard Time regardless of the admin's device
 // timezone. The DB stores each time as a UTC instant (TIMESTAMPTZ); anchoring
 // form input to the fixed +05:30 offset keeps the stored instant from drifting
