@@ -146,6 +146,10 @@ interface FormData {
 }
 
 const DURATION_OPTIONS = [30, 60, 90, 120, 180, 240];
+// 1:1 sessions: the host decides the length, so short ones are offered too
+// and any length from 1 minute to a day can be typed.
+const SESSION_LENGTH_OPTIONS = [10, 15, 20, 30, 45, 60, 90, 120];
+const MAX_SESSION_MINUTES = 24 * 60;
 
 // Preset languages an experience can be conducted in. A custom one can also be
 // added via the "Other" input. Selection is multi-select.
@@ -189,7 +193,13 @@ const SITE_PROXY = `${apiBaseUrl}/image-proxy`;
 // Same 4:5 frame as the poster on the website and the host dashboard.
 const POSTER_ASPECT = 4 / 5;
 
-const minsLabel = (mins: number) => (mins >= 60 ? `${mins / 60}h` : `${mins}m`);
+const minsLabel = (mins: number) => {
+  if (mins < 60) return `${mins}m`;
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  if (m === 0) return `${h}h`;
+  return m === 30 ? `${h}.5h` : `${h}h ${m}m`;
+};
 
 /* ------------------------------------------------------------------ */
 /*  Number field that can be cleared while typing                      */
@@ -1921,20 +1931,27 @@ export const CreateExperience: React.FC = () => {
                   <span className="mr-1 text-sm text-white/55">
                     {isOneOnOne ? "Each session" : "Each date lasts"}
                   </span>
-                  {DURATION_OPTIONS.map((mins) => (
-                    <Chip
-                      key={mins}
-                      active={form.durationMinutes === mins}
-                      onClick={() => updateForm("durationMinutes", mins)}
-                    >
-                      {minsLabel(mins)}
-                    </Chip>
-                  ))}
+                  {(isOneOnOne ? SESSION_LENGTH_OPTIONS : DURATION_OPTIONS).map(
+                    (mins) => (
+                      <Chip
+                        key={mins}
+                        active={form.durationMinutes === mins}
+                        onClick={() => updateForm("durationMinutes", mins)}
+                      >
+                        {minsLabel(mins)}
+                      </Chip>
+                    ),
+                  )}
                   <label className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-sm text-white/60">
                     <NumberInput
                       value={form.durationMinutes}
-                      min={15}
-                      onChange={(v) => updateForm("durationMinutes", v)}
+                      min={isOneOnOne ? 1 : 15}
+                      onChange={(v) =>
+                        updateForm(
+                          "durationMinutes",
+                          Math.min(v, MAX_SESSION_MINUTES),
+                        )
+                      }
                       ariaLabel="Custom length in minutes"
                       className="row-input w-12 bg-transparent text-right text-sm text-white outline-none"
                     />
