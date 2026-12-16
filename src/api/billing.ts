@@ -106,7 +106,7 @@ export function fetchFeeDocuments(q: {
 }
 
 export const downloadFeeDocument = (d: FeeDocument) =>
-  apiDownload(`/admin/billing/invoices/${d.id}/pdf`, `MySlotMate-${d.number.replaceAll('/', '-')}.pdf`);
+  apiDownload(`/admin/billing/invoices/${d.id}/pdf`, `Myslotmate-${d.number.replaceAll('/', '-')}.pdf`);
 
 export const resendFeeDocument = (id: string, email?: string) =>
   apiFetch<{ sent_to: string }>(`/admin/billing/invoices/${id}/resend`, {
@@ -168,7 +168,7 @@ export const fetchHostStatement = (hostId: string, month: string) =>
 export const downloadHostStatement = (hostId: string, month: string, hostName: string) =>
   apiDownload(
     `/billing/host-statement?host_id=${encodeURIComponent(hostId)}&month=${encodeURIComponent(month)}&format=pdf`,
-    `MySlotMate-statement-${month}-${hostName.replace(/[^A-Za-z0-9]+/g, '-')}.pdf`,
+    `Myslotmate-statement-${month}-${hostName.replace(/[^A-Za-z0-9]+/g, '-')}.pdf`,
   );
 
 export interface CommissionRunResult {

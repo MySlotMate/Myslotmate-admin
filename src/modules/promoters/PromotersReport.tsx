@@ -27,7 +27,15 @@ export const PromotersReport: React.FC = () => {
         setRows(r.promoters);
         setError('');
       })
-      .catch((e: Error) => setError(e.message || 'Could not load the promoters report'));
+      .catch((e: Error) =>
+        setError(
+          // A 404 means the server doesn't have the report yet, not that the
+          // page is broken.
+          /not found/i.test(e.message)
+            ? "The promoters report isn't on the server yet. It will show here once the backend update is live."
+            : e.message || 'Could not load the promoters report',
+        ),
+      );
   }, [from, to]);
 
   const hosts = useMemo(() => {

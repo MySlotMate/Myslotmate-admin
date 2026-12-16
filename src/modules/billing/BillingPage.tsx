@@ -23,7 +23,7 @@ import {
 } from '../../api/billing';
 import { HostStatementsTab } from './HostStatementsTab';
 
-// Billing: the platform fee invoices and credit notes MySlotMate issues to
+// Billing: the platform fee invoices and credit notes Myslotmate issues to
 // guests (billing core), the monthly GST report finance files GSTR-1 from, and
 // the supplier details printed on every invoice.
 
@@ -642,7 +642,7 @@ const SettingsTab: React.FC = () => {
 
       <div className="mt-5 grid gap-4 md:grid-cols-2">
         {field('Legal name', 'legal_name', 'As registered for GST.', 'Moodverse Private Limited')}
-        {field('Trade name', 'trade_name', 'Printed as "Trading as …".', 'MySlotMate')}
+        {field('Trade name', 'trade_name', 'Printed as "Trading as …".', 'Myslotmate')}
         {field('GSTIN', 'gstin', form.state_code ? `State code ${form.state_code}, from the GSTIN.` : '15 characters.')}
         {field('PAN', 'pan', 'Filled from the GSTIN when left blank.')}
         <label className="flex flex-col gap-1 text-[11px] font-bold text-slate-600 md:col-span-2">

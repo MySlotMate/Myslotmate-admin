@@ -2131,7 +2131,7 @@ export const CreateExperience: React.FC = () => {
                   />
                   <p className="px-1 text-xs leading-5 text-white/45">
                     {!form.isPrivate
-                      ? "Anyone on MySlotMate can find and book it."
+                      ? "Anyone on Myslotmate can find and book it."
                       : form.privateAccessMode === "rsvp"
                         ? "Listed with a lock. Guests request to join; the host approves each one."
                         : "Listed with a lock. Guests enter a code to book; they still pay the normal price."}

@@ -1,4 +1,4 @@
-// Lightweight, typed HTTP client for the MySlotMate backend.
+// Lightweight, typed HTTP client for the Myslotmate backend.
 //
 // - Base URL comes from VITE_API_BASE_URL (falls back to the local backend on :5000).
 // - Bearer token is attached automatically from localStorage for authenticated calls.

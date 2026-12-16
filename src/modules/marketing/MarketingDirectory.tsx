@@ -837,7 +837,7 @@ export const MarketingDirectory: React.FC = () => {
                         {audience === 'all' ? (
                           // Mirrors the approved `event_promo` template body. Keep in
                           // sync with Meta — this preview cannot read the real template.
-                          `Hi [Name], something you might like is coming up on MySlotMate.\n\n*${
+                          `Hi [Name], something you might like is coming up on Myslotmate.\n\n*${
                             allEvents.find((e) => e.id === selectedEventId)?.title || 'Experience Title'
                           }* is open for booking right now — spots are limited.\n\nTap below to see the details and grab yours.`
                         ) : broadcastMessage.trim() ? (

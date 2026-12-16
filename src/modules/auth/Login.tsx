@@ -63,7 +63,7 @@ export const Login: React.FC = () => {
         <div className="mb-8 text-center">
           <img
             src="/brand/logo-horizontal-white.png"
-            alt="MySlotMate"
+            alt="Myslotmate"
             className="mx-auto h-10 w-auto"
           />
           <h1 className="font-outfit mt-7 text-2xl font-bold text-white">Admin console</h1>
@@ -129,7 +129,7 @@ export const Login: React.FC = () => {
         </form>
 
         <p className="mt-6 border-t border-white/[0.06] pt-5 text-center text-xs text-white/35">
-          Restricted to MySlotMate staff. Sign-in attempts are logged.
+          Restricted to Myslotmate staff. Sign-in attempts are logged.
         </p>
       </div>
     </div>
