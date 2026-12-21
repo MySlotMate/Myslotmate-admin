@@ -50,7 +50,7 @@ const AppContent: React.FC = () => {
   const [globalSearch, setGlobalSearch] = useState('');
   const { initializing, user } = useAuth();
   // The marketing login (role "marketing") only gets the Event marketing
-  // section; the backend refuses it everywhere else, and any 401 logs out.
+  // and Blogs sections; the backend refuses it everywhere else, and any 401 logs out.
   const isMarketing = user?.role === 'marketing';
 
   // Avoid redirecting a valid session to /login before the persisted token
@@ -106,6 +106,7 @@ const AppContent: React.FC = () => {
               {isMarketing ? (
                 <Routes>
                   <Route path="/event-marketing" element={<LandingPagesDirectory />} />
+                  <Route path="/blogs" element={<BlogsDirectory />} />
                   <Route path="*" element={<Navigate to="/event-marketing" replace />} />
                 </Routes>
               ) : (

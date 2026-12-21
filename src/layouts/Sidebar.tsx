@@ -85,7 +85,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
   // The marketing login sees only its own section (see App.tsx).
   const sections =
     user?.role === 'marketing'
-      ? [{ title: 'Growth', items: [{ name: 'Event marketing', path: '/event-marketing', icon: Globe }] }]
+      ? [{ title: 'Growth', items: [
+          { name: 'Blogs', path: '/blogs', icon: FileText },
+          { name: 'Event marketing', path: '/event-marketing', icon: Globe },
+        ] }]
       : SECTIONS;
   const [collapsed, setCollapsed] = useState<boolean>(() => localStorage.getItem(COLLAPSE_KEY) === '1');
   // New since the tab was last opened (see useNavBadges). Not for the marketing login.

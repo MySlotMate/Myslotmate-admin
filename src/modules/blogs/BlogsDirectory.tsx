@@ -64,7 +64,8 @@ export const BlogsDirectory: React.FC = () => {
 
   // Background auto-signup for static admin email if no user profile exists in database
   useEffect(() => {
-    if (user?.email) {
+    // Not for the marketing login: the backend files its posts under the admin.
+    if (user?.email && user.role !== 'marketing') {
       const prefix = user.email.split('@')[0] || 'admin';
       import('../../api/client').then(({ apiFetch }) => {
         apiFetch('/auth/signup', {
