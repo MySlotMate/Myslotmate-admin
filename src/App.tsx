@@ -17,6 +17,7 @@ import { CreateExperience } from './modules/experiences/CreateExperience';
 import { BookingsDirectory } from './modules/bookings/BookingsDirectory';
 import { JoinRequestsDirectory } from './modules/requests/JoinRequestsDirectory';
 import { PaymentsDirectory } from './modules/payments/PaymentsDirectory';
+import { UpiPayments } from './modules/payments/UpiPayments';
 import { CitiesDirectory } from './modules/cities/CitiesDirectory';
 import { ReviewsDirectory } from './modules/reviews/ReviewsDirectory';
 import { ReportsDirectory } from './modules/reports/ReportsDirectory';
@@ -120,6 +121,7 @@ const AppContent: React.FC = () => {
                 <Route path="/bookings" element={<BookingsDirectory searchQuery={globalSearch} />} />
                 <Route path="/join-requests" element={<JoinRequestsDirectory />} />
                 <Route path="/payments" element={<PaymentsDirectory />} />
+                <Route path="/upi-payments" element={<UpiPayments />} />
                 <Route path="/billing" element={<BillingPage />} />
                 <Route path="/boosts" element={<BoostsQueue />} />
                 <Route path="/boosts/settings" element={<BoostSettings />} />

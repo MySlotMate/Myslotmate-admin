@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { fetchBoosts } from '../api/boosts';
 import { fetchPendingApplications } from '../api/hosts';
 import { listJoinRequests } from '../api/joinRequests';
+import { listUpiPayments } from '../api/upiPayments';
 import { BOOST_PLAN_ENABLED, boostPlanApi } from '../api/boostPlan';
 
 /**
@@ -13,15 +14,16 @@ import { BOOST_PLAN_ENABLED, boostPlanApi } from '../api/boostPlan';
  *   Boosts             new requests, and proposals the host just accepted (ready to go live)
  *   Host applications  pending applications submitted since
  *   Join requests      pending requests made since
+ *   UPI payments       disputes, and hosts late with an answer or a refund
  *   Premium hosts      Premium applications made since (paid-budget Boost only)
  *
  * Read from the same admin endpoints the tabs use; refreshed every minute.
  */
 
-export type BadgePath = '/boosts' | '/host-applications' | '/join-requests' | '/premium';
+export type BadgePath = '/boosts' | '/host-applications' | '/join-requests' | '/upi-payments' | '/premium';
 export type NavBadges = Partial<Record<BadgePath, number>>;
 
-const PATHS: BadgePath[] = ['/boosts', '/host-applications', '/join-requests', '/premium'];
+const PATHS: BadgePath[] = ['/boosts', '/host-applications', '/join-requests', '/upi-payments', '/premium'];
 const REFRESH_MS = 60_000;
 const seenKey = (path: BadgePath) => `msm_admin_seen:${path}`;
 
@@ -46,11 +48,12 @@ const openTab = (path: string) => PATHS.find((p) => path === p || path.startsWit
 const after = (iso: string | null | undefined, seen: number) => Boolean(iso) && Date.parse(iso as string) > seen;
 
 async function countNew(): Promise<NavBadges> {
-  const [boosts, apps, joins, premium] = await Promise.allSettled([
+  const [boosts, apps, joins, premium, upi] = await Promise.allSettled([
     fetchBoosts(''),
     fetchPendingApplications(),
     listJoinRequests({ status: 'pending', limit: 200 }),
     BOOST_PLAN_ENABLED ? boostPlanApi.listPremium('applied') : Promise.resolve({ items: [] }),
+    listUpiPayments(),
   ]);
   const out: NavBadges = {};
   if (boosts.status === 'fulfilled') {
@@ -72,6 +75,10 @@ async function countNew(): Promise<NavBadges> {
   if (premium.status === 'fulfilled') {
     const seen = readSeen('/premium');
     out['/premium'] = premium.value.items.filter((m) => after(m.applied_at, seen)).length;
+  }
+  if (upi.status === 'fulfilled') {
+    const seen = readSeen('/upi-payments');
+    out['/upi-payments'] = (upi.value ?? []).filter((p) => after(p.alerted_at, seen)).length;
   }
   return out;
 }

@@ -19,6 +19,7 @@ const PAGE_TITLES: Record<string, string> = {
   '/bookings': 'Bookings',
   '/join-requests': 'Join requests',
   '/payments': 'Payments',
+  '/upi-payments': 'UPI payments',
   '/premium': 'Premium hosts',
   '/billing': 'Billing',
   '/boosts': 'Boosts',

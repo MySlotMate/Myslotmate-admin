@@ -154,7 +154,7 @@ export function ApplicationAnswers({
         <div className="grid gap-2 sm:grid-cols-2">
           <Doc label="Government ID" url={host.government_id_url} />
           <Doc label="Selfie" url={host.selfie_url} />
-          {pro && <Doc label="Certificate" url={host.certificate_url} />}
+          {(pro || host.certificate_url) && <Doc label="Certificate" url={host.certificate_url} />}
           {pro && <Doc label="Degree" url={host.degree_url} />}
         </div>
       </div>
