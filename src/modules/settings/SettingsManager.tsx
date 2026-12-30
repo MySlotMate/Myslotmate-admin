@@ -13,6 +13,7 @@ import {
 } from '../../api/settings';
 import { Phone, Plus, Trash2, Check, ShieldAlert, Loader2 } from 'lucide-react';
 import { TaxSettingsCard } from './TaxSettingsCard';
+import { ProSettingsCard } from './ProSettingsCard';
 
 export const SettingsManager: React.FC = () => {
   const {
@@ -371,6 +372,7 @@ export const SettingsManager: React.FC = () => {
         </Card>
 
         {/* Statutory tax on host payouts */}
+        <ProSettingsCard />
         <TaxSettingsCard />
 
         {/* Admin WhatsApp Alert Recipients */}
